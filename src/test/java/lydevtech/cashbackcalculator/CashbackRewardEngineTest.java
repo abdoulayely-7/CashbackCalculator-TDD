@@ -9,6 +9,8 @@ import java.time.LocalDate;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.times;
 
 class CashbackRewardEngineTest {
 
@@ -129,5 +131,21 @@ class CashbackRewardEngineTest {
         BigDecimal cashback = engine.calculate(transaction, customer);
 
         assertThat(cashback).isEqualByComparingTo("200");
+    }
+
+    @Test
+    void doit_consulter_le_service_de_plafond_mensuel() {
+
+        Transaction transaction = new Transaction(
+                new BigDecimal("100000"),
+                false,
+                TransactionCategory.RESTAURANT,
+                LocalDate.of(2026, 7, 20)
+        );
+
+        engine.calculate(transaction, customer);
+
+        verify(monthlyLimitPort, times(1))
+                .cashbackAlreadyEarned("123");
     }
 }
