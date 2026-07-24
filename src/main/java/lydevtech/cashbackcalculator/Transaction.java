@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public record Transaction(
         BigDecimal amount,
-        boolean foreign,
+//        boolean foreign,
         TransactionCategory category
 ) {
 }
