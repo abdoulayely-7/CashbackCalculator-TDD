@@ -4,10 +4,17 @@ import java.math.BigDecimal;
 
 public class CashbackRewardEngine {
 
+    private final MonthlyLimitPort monthlyLimitPort;
+
+    public CashbackRewardEngine(MonthlyLimitPort monthlyLimitPort) {
+        this.monthlyLimitPort = monthlyLimitPort;
+    }
+
     private static final BigDecimal STANDARD_RATE = new BigDecimal("0.01");
     private static final BigDecimal BIRTHDAY_RATE = new BigDecimal("0.02");
     private static final BigDecimal FOREIGN_FEE = new BigDecimal("500");
     private static final BigDecimal SUPERMARKET_CAP = new BigDecimal("1000");
+    private static final BigDecimal MONTHLY_CAP = new BigDecimal("10000");
 
     public BigDecimal calculate(Transaction transaction, Customer customer) {
 
@@ -16,6 +23,7 @@ public class CashbackRewardEngine {
 
         cashback = applyForeignFee(cashback, transaction);
         cashback = applyCategoryCap(cashback, transaction);
+        cashback = applyMonthlyCap(cashback, customer);
 
         return cashback;
     }
@@ -42,5 +50,20 @@ public class CashbackRewardEngine {
         }
 
         return cashback;
+    }
+
+    private BigDecimal applyMonthlyCap(BigDecimal cashback, Customer customer) {
+
+        BigDecimal alreadyEarned =
+                monthlyLimitPort.cashbackAlreadyEarned(customer.id());
+
+        BigDecimal remaining =
+                MONTHLY_CAP.subtract(alreadyEarned);
+
+        if (remaining.compareTo(BigDecimal.ZERO) <= 0) {
+            return BigDecimal.ZERO;
+        }
+
+        return cashback.min(remaining);
     }
 }
