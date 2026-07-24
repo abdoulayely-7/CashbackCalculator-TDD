@@ -3,6 +3,7 @@ package lydevtech.cashbackcalculator;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
@@ -13,7 +14,8 @@ class CashbackRewardEngineTest {
         CashbackRewardEngine engine = new CashbackRewardEngine();
         Transaction transaction = new Transaction(
                 new BigDecimal("100000"),
-                TransactionCategory.SUPERMARCHE
+                TransactionCategory.SUPERMARCHE,
+                LocalDate.of(2024, 6, 1)
         );
 
         // Act
@@ -21,5 +23,29 @@ class CashbackRewardEngineTest {
 
         // Assert
         assertThat(cashback).isEqualByComparingTo("1000");
+    }
+
+
+    @Test
+    void doit_appliquer_un_cashback_de_2_pourcent_pendant_le_mois_anniversaire() {
+        // Arrange
+        CashbackRewardEngine engine = new CashbackRewardEngine();
+
+        Customer customer = new Customer(
+                "123",
+                LocalDate.of(1998, 7, 15)
+        );
+
+        Transaction transaction = new Transaction(
+                new BigDecimal("100000"),
+                TransactionCategory.SUPERMARCHE,
+                LocalDate.of(2026, 7, 20)
+        );
+
+        // Act
+        BigDecimal cashback = engine.calculate(transaction, customer);
+
+        // Assert
+        assertThat(cashback).isEqualByComparingTo("2000");
     }
 }
