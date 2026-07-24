@@ -18,8 +18,13 @@ class CashbackRewardEngineTest {
                 LocalDate.of(2024, 6, 1)
         );
 
+        Customer customer = new Customer(
+                "123",
+                LocalDate.of(1998, 1, 15)
+        );
+
         // Act
-        BigDecimal cashback = engine.calculate(transaction);
+        BigDecimal cashback = engine.calculate(transaction, customer);
 
         // Assert
         assertThat(cashback).isEqualByComparingTo("1000");
