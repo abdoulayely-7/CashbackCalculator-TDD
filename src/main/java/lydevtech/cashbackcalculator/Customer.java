@@ -1,4 +1,9 @@
 package lydevtech.cashbackcalculator;
 
-public record Customer() {
+import java.time.LocalDate;
+
+public record Customer(
+        String id,
+        LocalDate birthDate
+) {
 }

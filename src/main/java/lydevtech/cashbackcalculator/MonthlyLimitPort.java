@@ -1,4 +1,7 @@
 package lydevtech.cashbackcalculator;
 
-public class MonthlyLimitPort {
+import java.math.BigDecimal;
+
+public interface MonthlyLimitPort {
+    BigDecimal cashbackAlreadyEarned(String customerId);
 }

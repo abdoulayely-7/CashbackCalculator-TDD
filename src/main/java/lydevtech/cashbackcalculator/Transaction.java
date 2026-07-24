@@ -1,4 +1,10 @@
 package lydevtech.cashbackcalculator;
 
-public record Transaction() {
+import java.math.BigDecimal;
+
+public record Transaction(
+        BigDecimal amount,
+        boolean foreign,
+        TransactionCategory category
+) {
 }
