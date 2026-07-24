@@ -15,7 +15,7 @@ class CashbackRewardEngineTest {
         Transaction transaction = new Transaction(
                 new BigDecimal("100000"),
                 false,
-                TransactionCategory.SUPERMARCHE,
+                TransactionCategory.LOISIRS,
                 LocalDate.of(2024, 6, 1)
         );
 
@@ -45,7 +45,7 @@ class CashbackRewardEngineTest {
         Transaction transaction = new Transaction(
                 new BigDecimal("100000"),
                 false,
-                TransactionCategory.SUPERMARCHE,
+                TransactionCategory.LOISIRS,
                 LocalDate.of(2026, 7, 20)
         );
 
@@ -70,7 +70,7 @@ class CashbackRewardEngineTest {
         Transaction transaction = new Transaction(
                 new BigDecimal("100000"),
                 true,
-                TransactionCategory.SUPERMARCHE,
+                TransactionCategory.LOISIRS,
                 LocalDate.of(2026, 7, 20)
         );
 
@@ -94,7 +94,7 @@ class CashbackRewardEngineTest {
         Transaction transaction = new Transaction(
                 new BigDecimal("20000"),
                 true,
-                TransactionCategory.SUPERMARCHE,
+                TransactionCategory.LOISIRS,
 
                 LocalDate.of(2026, 7, 20)
         );
@@ -104,5 +104,29 @@ class CashbackRewardEngineTest {
 
         // Assert
         assertThat(cashback).isEqualByComparingTo(BigDecimal.ZERO);
+    }
+
+
+    @Test
+    void doit_plafonner_le_cashback_a_1000_fcfa_pour_un_achat_en_supermarche() {
+
+        CashbackRewardEngine engine = new CashbackRewardEngine();
+
+        Customer customer = new Customer(
+                "123",
+                LocalDate.of(1998, 7, 15)
+        );
+
+        Transaction transaction = new Transaction(
+                new BigDecimal("200000"),
+                false,
+                TransactionCategory.SUPERMARCHE,
+
+                LocalDate.of(2026, 7, 20)
+        );
+
+        BigDecimal cashback = engine.calculate(transaction, customer);
+
+        assertThat(cashback).isEqualByComparingTo("1000");
     }
 }
