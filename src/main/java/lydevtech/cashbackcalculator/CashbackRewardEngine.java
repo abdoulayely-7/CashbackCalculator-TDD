@@ -23,9 +23,11 @@ public class CashbackRewardEngine {
     }
 
     private BigDecimal applyForeignFee(BigDecimal cashback, Transaction transaction) {
-        if (transaction.foreign()) {
-            return cashback.subtract(FOREIGN_FEE);
+
+        if (!transaction.foreign()) {
+            return cashback;
         }
-        return cashback;
+
+        return cashback.subtract(FOREIGN_FEE).max(BigDecimal.ZERO);
     }
 }
