@@ -14,6 +14,7 @@ class CashbackRewardEngineTest {
         CashbackRewardEngine engine = new CashbackRewardEngine();
         Transaction transaction = new Transaction(
                 new BigDecimal("100000"),
+                false,
                 TransactionCategory.SUPERMARCHE,
                 LocalDate.of(2024, 6, 1)
         );
@@ -43,6 +44,7 @@ class CashbackRewardEngineTest {
 
         Transaction transaction = new Transaction(
                 new BigDecimal("100000"),
+                false,
                 TransactionCategory.SUPERMARCHE,
                 LocalDate.of(2026, 7, 20)
         );
@@ -52,5 +54,30 @@ class CashbackRewardEngineTest {
 
         // Assert
         assertThat(cashback).isEqualByComparingTo("2000");
+    }
+
+
+    @Test
+    void doit_deduire_500_fcfa_pour_une_transaction_a_letranger() {
+        // Arrange
+        CashbackRewardEngine engine = new CashbackRewardEngine();
+
+        Customer customer = new Customer(
+                "123",
+                LocalDate.of(1998, 1, 15)
+        );
+
+        Transaction transaction = new Transaction(
+                new BigDecimal("100000"),
+                true,
+                TransactionCategory.SUPERMARCHE,
+                LocalDate.of(2026, 7, 20)
+        );
+
+        // Act
+        BigDecimal cashback = engine.calculate(transaction, customer);
+
+        // Assert
+        assertThat(cashback).isEqualByComparingTo("500");
     }
 }

@@ -5,7 +5,7 @@ import java.time.LocalDate;
 
 public record Transaction(
         BigDecimal amount,
-//        boolean foreign,
+        boolean foreign,
         TransactionCategory category,
          LocalDate transactionDate
 ) {
