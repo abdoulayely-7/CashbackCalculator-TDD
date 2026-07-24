@@ -80,4 +80,29 @@ class CashbackRewardEngineTest {
         // Assert
         assertThat(cashback).isEqualByComparingTo("500");
     }
+
+    @Test
+    void doit_retourner_zero_si_le_cashback_devient_negatif() {
+        // Arrange
+        CashbackRewardEngine engine = new CashbackRewardEngine();
+
+        Customer customer = new Customer(
+                "123",
+                LocalDate.of(1998, 1, 15)
+        );
+
+        Transaction transaction = new Transaction(
+                new BigDecimal("20000"),
+                true,
+                TransactionCategory.SUPERMARCHE,
+
+                LocalDate.of(2026, 7, 20)
+        );
+
+        // Act
+        BigDecimal cashback = engine.calculate(transaction, customer);
+
+        // Assert
+        assertThat(cashback).isEqualByComparingTo(BigDecimal.ZERO);
+    }
 }
